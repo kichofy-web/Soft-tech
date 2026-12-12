@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Tech — Tech That understand Humans</title>
+  <meta name="description"
+    content="Soft Tech teaching center — Tech That understand Humans. Learn Web Development, Python, Backend with API, and Internships with Projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Top Compact Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand" data-nav="home" aria-label="Soft Tech Home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-text">
+            <span class="brand-name">Soft Tech</span>
+            <span class="brand-sub">Teaching Center</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <button type="button" class="nav-link is-active" data-nav="home">Home</button>
+          <button type="button" class="nav-link" data-nav="about">About</button>
+          <button type="button" class="nav-link" data-nav="services">Service</button>
+          <button type="button" class="nav-link" data-nav="contact">Contact</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Page Content Area -->
+    <main class="main-content container">
+      <!-- HOME PAGE -->
+      <section id="page-home" class="page-view is-active" aria-labelledby="home-title">
+        <div class="hero-card">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Skill &amp; Career Teaching Center</span>
+          </div>
+
+          <h1 id="home-title" class="hero-title">Soft Tech</h1>
+          <p class="hero-tagline">Tech That understand Humans</p>
+          <p class="hero-desc">
+            A focused, practical teaching center built to turn curious learners into confident builders through clear
+            mentorship, real-world coding, and guided project experience.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="open-batch-btn">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <span>Current Batch</span>
+            </button>
+            <button type="button" class="btn btn-outline" data-nav="about">About</button>
+            <button type="button" class="btn btn-outline" data-nav="services">Service</button>
+            <button type="button" class="btn btn-outline" data-nav="contact">Contact</button>
+          </div>
+        </div>
+
+        <!-- Compact Quick Highlights -->
+        <div class="mini-grid">
+          <article class="mini-card">
+            <span class="mini-kicker">01 · Foundation</span>
+            <h2 class="mini-title">Human-First Teaching</h2>
+            <p class="mini-text">Simple explanations before syntax, helping every student grasp core concepts cleanly.
+            </p>
+          </article>
+          <article class="mini-card">
+            <span class="mini-kicker">02 · Practice</span>
+            <h2 class="mini-title">Project-Driven Tracks</h2>
+            <p class="mini-text">Web Development, Python, Backend APIs, and hands-on internships with live projects.</p>
+          </article>
+          <article class="mini-card">
+            <span class="mini-kicker">03 · Community</span>
+            <h2 class="mini-title">Active Student Batch</h2>
+            <p class="mini-text">16 students currently training across engineering and arts &amp; science colleges.</p>
+          </article>
+        </div>
+
+        <!-- Current Batch Panel (Hidden until clicked) -->
+        <section id="batch-panel" class="batch-panel" hidden aria-live="polite">
+          <div class="batch-header">
+            <div>
+              <span class="section-eyebrow">Active Cohort</span>
+              <h2 class="section-title">Current Batch Students <span class="count-pill" id="student-count">16</span>
+              </h2>
+              <p class="section-sub">Click any student name to view their email, mobile number, and college details.</p>
+            </div>
+            <button type="button" class="btn-close" id="close-batch-btn"
+              aria-label="Close Current Batch list">Close</button>
+          </div>
+
+          <div class="batch-layout">
+            <div class="student-list" id="student-list" role="list" aria-label="Current batch student names"></div>
+
+            <aside class="student-detail-card" id="student-detail" aria-live="polite">
+              <div class="detail-placeholder">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                  </svg>
+                </span>
+                <p>Select a student name to inspect their profile details.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <!-- ABOUT PAGE -->
+      <section id="page-about" class="page-view" hidden aria-labelledby="about-title">
+        <div class="page-card">
+          <div class="page-header">
+            <span class="section-eyebrow">About Soft Tech</span>
+            <h1 id="about-title" class="page-title">Learning Built Around People</h1>
+            <p class="page-lead">
+              Soft Tech is a dedicated teaching center guided by one simple belief: <strong>Tech That understand
+                Humans</strong>.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="info-block">
+              <h2>Who We Are</h2>
+              <p>
+                We bridge the gap between classroom theory and industry expectations. Instead of overwhelming students
+                with jargon, Soft Tech breaks down modern software concepts into clear, structured, everyday lessons.
+              </p>
+            </div>
+            <div class="info-block">
+              <h2>How We Teach</h2>
+              <p>
+                Every batch follows an interactive, mentor-led rhythm: understand the problem, write clean code from
+                scratch, build working APIs and interfaces, and ship real internship projects with confidence.
+              </p>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-item">
+              <span class="stat-value">4</span>
+              <span class="stat-label">Core Programs</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Hands-On Focus</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">16</span>
+              <span class="stat-label">Current Batch Learners</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICE PAGE -->
+      <section id="page-services" class="page-view" hidden aria-labelledby="services-title">
+        <div class="page-card">
+          <div class="page-header">
+            <span class="section-eyebrow">Our Services</span>
+            <h1 id="services-title" class="page-title">Programs &amp; Training Tracks</h1>
+            <p class="page-lead">
+              Compact, career-ready learning tracks designed for college students and aspiring developers.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-head">
+                <span class="service-num">01</span>
+                <h2>Web Development</h2>
+              </div>
+              <p>Master responsive HTML, modern CSS layouts, and interactive JavaScript to build fast, clean websites
+                for desktop and mobile.</p>
+              <span class="service-tag">Frontend &amp; Responsive UI</span>
+            </article>
+
+            <article class="service-card">
+              <div class="service-head">
+                <span class="service-num">02</span>
+                <h2>Python</h2>
+              </div>
+              <p>Build strong programming fundamentals, problem-solving logic, data structures, and clean scripting
+                skills using Python.</p>
+              <span class="service-tag">Core Programming</span>
+            </article>
+
+            <article class="service-card">
+              <div class="service-head">
+                <span class="service-num">03</span>
+                <h2>Backend with API</h2>
+              </div>
+              <p>Design RESTful APIs, connect databases, handle authentication, and structure scalable server-side
+                applications.</p>
+              <span class="service-tag">Server &amp; REST APIs</span>
+            </article>
+
+            <article class="service-card">
+              <div class="service-head">
+                <span class="service-num">04</span>
+                <h2>Internships with Projects</h2>
+              </div>
+              <p>Apply your skills in guided real-world internship sprints—from planning and coding to deployment and
+                review.</p>
+              <span class="service-tag">Live Project Experience</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT PAGE -->
+      <section id="page-contact" class="page-view" hidden aria-labelledby="contact-title">
+        <div class="page-card contact-wrapper">
+          <div class="page-header">
+            <span class="section-eyebrow">Get in Touch</span>
+            <h1 id="contact-title" class="page-title">Contact Soft Tech</h1>
+            <p class="page-lead">
+              Interested in joining the next batch or an internship program? Share your details below.
+            </p>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="user-name">Name</label>
+                <input type="text" id="user-name" name="name" placeholder="Enter your full name" required />
+              </div>
+
+              <div class="field">
+                <label for="user-contact">Contact</label>
+                <input type="tel" id="user-contact" name="contact" placeholder="Enter mobile number" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="user-email">Email</label>
+              <input type="email" id="user-email" name="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send Details</button>
+              <span id="form-feedback" class="form-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span><strong>Soft Tech</strong> · Tech That understand Humans</span>
+        <span class="footer-note">Simple · Compact · Student-First</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
